@@ -1,0 +1,100 @@
+START
+
+LOAD dataset "Trips_by_Distance.csv"
+LOAD dataset "Trips_Full Data.csv"
+
+FILTER dataset where Level = "National"
+
+
+DATA PREPROCESSING---------------------------------------------------
+
+
+CONVERT Date column to datetime format
+
+GROUP data by week number
+CALCULATE average Population Staying at Home
+CALCULATE average Population Not Staying at Home
+
+HANDLE missing values by replacing with mean values
+
+REMOVE duplicate rows
+
+
+DATA CLASSIFICATION---------------------------------------
+
+
+SELECT rows where Number of Trips 10-25 > 10,000,000
+STORE as Dataset_A
+
+SELECT rows where Number of Trips 50-100 > 10,000,000
+STORE as Dataset_B
+
+SELECT rows where BOTH conditions are true
+STORE as Dataset_C
+
+
+DATA VISUALISATION---------------------------------
+
+
+PLOT line graph of:
+    Date vs Population Staying at Home
+    Date vs Population Not Staying at Home
+
+PLOT bar chart of:
+    Weekly average population values
+
+PLOT scatter graph for:
+    Dataset_A (10-25 miles)
+
+PLOT scatter graph for:
+    Dataset_B (50-100 miles)
+
+PLOT combined scatter graph:
+    Compare Dataset_A and Dataset_B
+
+
+DATA MODELLING----------------------------------
+
+
+SELECT independent variable X = Number of Trips 10-25
+SELECT dependent variable Y = Number of Trips 5-10
+
+TRAIN Linear Regression model using X and Y
+
+PREDICT values using trained model
+
+
+MODEL EVALUATION -----------------------------------
+
+
+CALCULATE R² score
+CALCULATE RMSE value
+
+
+PARALLEL COMPUTING------------------
+
+
+START timer for serial processing
+PROCESS dataset using pandas
+STOP timer
+
+START timer for parallel processing (10 partitions)
+PROCESS dataset using Dask
+STOP timer
+
+START timer for parallel processing (20 partitions)
+PROCESS dataset using Dask
+STOP timer
+
+COMPARE execution times
+
+
+DATA INTERPRETATION------------------
+
+
+ANALYSE results from visualisations
+IDENTIFY trends in travel behaviour
+EVALUATE model performance
+COMPARE serial vs parallel efficiency
+
+END
